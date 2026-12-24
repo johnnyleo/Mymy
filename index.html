@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GizmoDealz — Unlock 75% Off Top Tech</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Clean custom scrollbar for product selector dropdown */
+    .dropdown-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .dropdown-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .dropdown-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dropdown-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Header & Top Disclaimer -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Name (No Target logo or trademarks) -->
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center text-lg shadow-sm">
+          G
+        </div>
+        <span class="text-xl font-black tracking-tight text-slate-900">
+          Gizmo<span class="text-emerald-600">Dealz</span>
+        </span>
+      </a>
+
+      <!-- Urgency Pill -->
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-red-100 text-red-700 border border-red-200 px-3 py-1 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+        75% Off Promotion
+      </span>
+    </div>
+
+    <!-- Exact Required Top Disclaimer -->
+    <div class="bg-slate-900 text-slate-100 text-center text-xs sm:text-sm py-2 px-4 font-medium">
+      Independent promo page; not affiliated with Target. Requires sign-up
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- Hero Section -->
+    <section class="text-center space-y-3 py-2">
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+        Unlock 75% Off Flagship Tech — Claim Your Allocation Before It Expires
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Select from our curated list of top U.S. devices, generate a rotating promotional code, and complete verification within the allotted window.
+      </p>
+    </section>
+
+    <!-- 1. Product Search & Multi-Select Cart -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+          Select Eligible Products
+        </h2>
+        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+          Top 15 U.S. Tech Selection • 2026
+        </span>
+      </div>
+
+      <!-- Searchable Product Selector -->
+      <div class="relative" id="product-selector-wrapper">
+        <div class="relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            type="text"
+            id="product-search"
+            placeholder="Search or browse all 15 products (e.g., iPhone, PlayStation, MacBook)..."
+            autocomplete="off"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-11 pr-4 py-3.5 text-sm sm:text-base focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+          />
+        </div>
+
+        <!-- Dropdown List of All 15 Products -->
+        <div
+          id="product-dropdown"
+          class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl max-h-80 overflow-y-auto dropdown-scroll z-20 divide-y divide-slate-100"
+        ></div>
+      </div>
+
+      <!-- Multi-Product Cart ("Selected Deals") -->
+      <div id="cart-section" class="hidden pt-5 border-t border-slate-100 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">
+            Selected Items (<span id="cart-count">0</span>)
+          </h3>
+          <button
+            type="button"
+            id="clear-all-btn"
+            class="text-xs font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 rounded-lg transition"
+          >
+            Clear All / Reset
+          </button>
+        </div>
+
+        <!-- Shown only after verification locks the cart -->
+        <p id="locked-cart-notice" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5">
+          Your selection is locked for verification review. Select "Clear All / Reset" to start a new session.
+        </p>
+
+        <div id="cart-items" class="space-y-3"></div>
+
+        <!-- Combined Subtotal & Discounted Summary -->
+        <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase font-bold tracking-wider text-slate-500">Combined Retail Subtotal</p>
+            <p id="retail-subtotal" class="text-2xl sm:text-3xl font-black text-slate-900">$0.00</p>
+          </div>
+
+          <div id="discounted-summary" class="hidden sm:text-right space-y-1.5">
+            <div class="flex items-center sm:justify-end gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">75% Off Total:</span>
+              <span id="status-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-300">
+                Not Activated
+              </span>
+            </div>
+            <p id="discounted-total" class="text-3xl sm:text-4xl font-black text-emerald-600">$0.00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Product-Gated Shuffled Discount Code Generator (Clean, no extra helper text or badge) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+        Generate Promotional Code
+      </h2>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <button
+          type="button"
+          id="generate-code-btn"
+          class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-500 disabled:cursor-not-allowed text-white text-sm sm:text-base font-bold transition shadow-sm shrink-0"
+        >
+          Generate Discount Code
+        </button>
+
+        <div id="generated-code-box" class="hidden flex-1 flex items-center justify-between bg-slate-100 border-2 border-dashed border-slate-400 rounded-xl px-4 py-2.5">
+          <span id="generated-code-text" class="font-mono font-extrabold text-base sm:text-lg tracking-wider text-slate-900 select-all"></span>
+          <button
+            type="button"
+            id="copy-code-btn"
+            class="ml-3 px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 transition shrink-0 shadow-sm"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <p id="generate-error" class="hidden text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5"></p>
+    </section>
+
+    <!-- 3. Apply Code & Persistent 10-Minute Countdown -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+        Apply Promotional Code
+      </h2>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          type="text"
+          id="code-input"
+          placeholder="Enter promotional code (e.g., TGT-TECH75-8K4M)"
+          class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 font-mono text-sm sm:text-base focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition uppercase"
+        />
+        <button
+          type="button"
+          id="apply-code-btn"
+          class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base font-extrabold transition shadow-sm shrink-0"
+        >
+          Apply Code
+        </button>
+      </div>
+
+      <p id="code-error" class="hidden text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5"></p>
+      <p id="code-success" class="hidden text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5"></p>
+
+      <!-- Live 10:00 Persistent Countdown Banner -->
+      <div id="countdown-banner" class="hidden bg-red-50 border border-red-200 rounded-xl p-4 flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2.5 text-red-800 font-bold text-sm sm:text-base">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+          <span>Code expires in:</span>
+        </div>
+        <span id="countdown-timer" class="font-mono text-2xl sm:text-3xl font-black text-red-600">10:00</span>
+      </div>
+    </section>
+
+    <!-- 4. Activation Gate, UPFRONT QR Code Notice & CTA (Offer Link) -->
+    <section id="activation-card" class="hidden bg-white rounded-2xl shadow-md border-2 border-emerald-500 p-5 sm:p-6 space-y-5">
+      <div class="space-y-3">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1 rounded-full">
+          Verification Required
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">Activate Your 75% Discount</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          To activate your 75% discounted pricing, complete the required partner offers before the timer expires. Select Activate below to begin.
+        </p>
+
+        <!-- Upfront QR Code & 24-Hour Email Notice (Visible BEFORE Verification) -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
+          <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Upon completion, a QR code will be sent to your email address for product collection. If no confirmation email arrives within 24 hours, your submission did not qualify and you may submit again using a different email address.
+          </p>
+        </div>
+      </div>
+
+      <a
+        id="activate-cta-link"
+        href="https://linkthem.net/?offer_id=1178&aff_id=205372"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block w-full text-center py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-lg sm:text-xl font-black tracking-wide uppercase shadow-lg shadow-emerald-600/25 transition transform hover:-translate-y-0.5"
+      >
+        Activate
+      </a>
+
+      <!-- 5. Screenshot Verification Upload -->
+      <div class="pt-5 border-t border-slate-200 space-y-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Submit Completion Proof</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Upload a screenshot of the final confirmation screen after completing activation so we can review your request.
+          </p>
+        </div>
+
+        <label class="block w-full cursor-pointer border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-xl p-6 text-center bg-slate-50 hover:bg-emerald-50/30 transition">
+          <input type="file" id="screenshot-input" accept="image/*" class="hidden" />
+          <svg class="w-8 h-8 mx-auto text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          <span class="text-sm font-bold text-slate-700">Upload verification screenshot (PNG, JPG, or WebP)</span>
+          <span class="block text-xs text-slate-500 mt-1">Preview renders immediately below</span>
+        </label>
+
+        <!-- Instant Image Preview & Verify Button -->
+        <div id="screenshot-preview-wrapper" class="hidden space-y-3">
+          <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 max-h-72 flex items-center justify-center p-2">
+            <img id="screenshot-preview" src="" alt="Uploaded Screenshot Preview" class="max-h-64 object-contain rounded-lg" />
+          </div>
+
+          <button
+            type="button"
+            id="verify-screenshot-btn"
+            class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-500 text-white text-sm sm:text-base font-bold transition shadow-sm"
+          >
+            Verify Screenshot
+          </button>
+        </div>
+
+        <!-- Final Verified Banner -->
+        <div id="verified-banner" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-xl p-5 text-center space-y-1.5">
+          <p class="text-emerald-800 font-black text-base sm:text-lg">✓ Activated</p>
+          <p class="text-sm text-emerald-900 leading-relaxed">
+            Your request is being processed, and a confirmation message with your collection details will be sent to your email once complete.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Exact Required Disclaimer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-7 text-center space-y-2">
+      <p class="text-base font-black text-slate-900">
+        Gizmo<span class="text-emerald-600">Dealz</span>
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+        Independent promo page; not affiliated with Target. Requires sign-up
+      </p>
+      <p class="text-[11px] text-slate-400">
+        Product names and prices represent estimated U.S. retail values for promotional comparison.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Main Application Script -->
+  <script>
+    // =========================================================================
+    // OFFER LINK CONSTANT
+    // =========================================================================
+    const OFFER_LINK = "https://linkthem.net/?offer_id=1178&aff_id=205372";
+
+    // =========================================================================
+    // FIXED 10-CODE POOL (75% OFF)
+    // =========================================================================
+    const PROMO_CODES = [
+      "TGT-TECH75-8K4M",
+      "TRG-SAV75-2P9Q",
+      "DEAL-PRO75-7N3X",
+      "VCH-US75-4R8W",
+      "TGT-VIP75-9L2Z",
+      "PROMO-75X-5J6V",
+      "TRG-MKT75-3B7D",
+      "SAVE-NOW75-6C1F",
+      "TGT-RWD75-8H5G",
+      "DEAL-MAX75-1T9K"
+    ];
+
+    // =========================================================================
+    // TOP 15 US TECH PRODUCTS FOR 2026
+    // =========================================================================
+    const PRODUCTS = [
+      { id: 1, name: "Apple iPhone 16 Pro Max (256GB)", price: 1199.00, image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=400&q=80" },
+      { id: 2, name: "Apple iPad Pro M4 (13-inch)", price: 1299.00, image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=400&q=80" },
+      { id: 3, name: "PlayStation 5 Pro Console", price: 699.99, image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=400&q=80" },
+      { id: 4, name: "Nintendo Switch 2", price: 399.99, image: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=400&q=80" },
+      { id: 5, name: "Apple MacBook Air M3 (15-inch)", price: 1299.00, image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80" },
+      { id: 6, name: "Apple AirPods Max (USB-C)", price: 549.00, image: "https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3?auto=format&fit=crop&w=400&q=80" },
+      { id: 7, name: "Sony WH-1000XM5 Wireless Headphones", price: 399.99, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" },
+      { id: 8, name: "Samsung Galaxy S25 Ultra", price: 1299.99, image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=400&q=80" },
+      { id: 9, name: "Apple Watch Ultra 2", price: 799.00, image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" },
+      { id: 10, name: "Meta Quest 3 (512GB)", price: 499.99, image: "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=400&q=80" },
+      { id: 11, name: "Dyson Airwrap i.d. Multi-Styler", price: 599.99, image: "https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=400&q=80" },
+      { id: 12, name: "DJI Mini 4 Pro Drone", price: 759.00, image: "https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?auto=format&fit=crop&w=400&q=80" },
+      { id: 13, name: "LG C4 OLED 65-inch 4K TV", price: 1499.99, image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=400&q=80" },
+      { id: 14, name: "Bose QuietComfort Ultra Earbuds", price: 299.00, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=400&q=80" },
+      { id: 15, name: "Nintendo Switch OLED Model", price: 349.99, image: "https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=400&q=80" }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let cart = [];
+    let lastGeneratedCode = null;
+    let isGeneratingCode = false;
+    let codeApplied = false;
+    let isActivated = false;
+    let timerStarted = false;
+    let timerInterval = null;
+    let remainingSeconds = 600; // 10:00
+
+    // =========================================================================
+    // DOM ELEMENTS
+    // =========================================================================
+    const searchInput = document.getElementById("product-search");
+    const dropdown = document.getElementById("product-dropdown");
+    const selectorWrapper = document.getElementById("product-selector-wrapper");
+    const cartSection = document.getElementById("cart-section");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartCountEl = document.getElementById("cart-count");
+    const lockedCartNoticeEl = document.getElementById("locked-cart-notice");
+    const retailSubtotalEl = document.getElementById("retail-subtotal");
+    const discountedSummaryEl = document.getElementById("discounted-summary");
+    const discountedTotalEl = document.getElementById("discounted-total");
+    const statusBadgeEl = document.getElementById("status-badge");
+    const clearAllBtn = document.getElementById("clear-all-btn");
+
+    const generateCodeBtn = document.getElementById("generate-code-btn");
+    const generatedCodeBox = document.getElementById("generated-code-box");
+    const generatedCodeText = document.getElementById("generated-code-text");
+    const copyCodeBtn = document.getElementById("copy-code-btn");
+    const generateError = document.getElementById("generate-error");
+
+    const codeInput = document.getElementById("code-input");
+    const applyCodeBtn = document.getElementById("apply-code-btn");
+    const codeError = document.getElementById("code-error");
+    const codeSuccess = document.getElementById("code-success");
+
+    const countdownBanner = document.getElementById("countdown-banner");
+    const countdownTimer = document.getElementById("countdown-timer");
+
+    const activationCard = document.getElementById("activation-card");
+    const activateCtaLink = document.getElementById("activate-cta-link");
+    const screenshotInput = document.getElementById("screenshot-input");
+    const screenshotDropzone = screenshotInput.closest("label");
+    const screenshotPreviewWrapper = document.getElementById("screenshot-preview-wrapper");
+    const screenshotPreview = document.getElementById("screenshot-preview");
+    const verifyScreenshotBtn = document.getElementById("verify-screenshot-btn");
+    const verifiedBanner = document.getElementById("verified-banner");
+
+    activateCtaLink.href = OFFER_LINK;
+
+    function formatMoney(num) {
+      return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // =========================================================================
+    // FULL POST-VERIFICATION LOCK (ONLY RESET REMAINS ACTIVE)
+    // =========================================================================
+    function applyLockState() {
+      searchInput.disabled = isActivated;
+      searchInput.classList.toggle("opacity-60", isActivated);
+      searchInput.classList.toggle("cursor-not-allowed", isActivated);
+      if (isActivated) {
+        dropdown.classList.add("hidden");
+      }
+
+      lockedCartNoticeEl.classList.toggle("hidden", !isActivated);
+
+      generateCodeBtn.disabled = isActivated || isGeneratingCode;
+      generateCodeBtn.classList.toggle("opacity-60", isActivated);
+      generateCodeBtn.classList.toggle("cursor-not-allowed", isActivated);
+
+      copyCodeBtn.disabled = isActivated;
+      copyCodeBtn.classList.toggle("opacity-60", isActivated);
+      copyCodeBtn.classList.toggle("cursor-not-allowed", isActivated);
+
+      codeInput.disabled = isActivated;
+      codeInput.classList.toggle("opacity-60", isActivated);
+      codeInput.classList.toggle("cursor-not-allowed", isActivated);
+
+      applyCodeBtn.disabled = isActivated;
+      applyCodeBtn.classList.toggle("opacity-60", isActivated);
+      applyCodeBtn.classList.toggle("cursor-not-allowed", isActivated);
+
+      if (isActivated) {
+        activateCtaLink.removeAttribute("href");
+        activateCtaLink.setAttribute("aria-disabled", "true");
+        activateCtaLink.classList.add("pointer-events-none", "opacity-50", "cursor-not-allowed");
+      } else {
+        activateCtaLink.href = OFFER_LINK;
+        activateCtaLink.removeAttribute("aria-disabled");
+        activateCtaLink.classList.remove("pointer-events-none", "opacity-50", "cursor-not-allowed");
+      }
+
+      screenshotInput.disabled = isActivated;
+      screenshotDropzone.classList.toggle("pointer-events-none", isActivated);
+      screenshotDropzone.classList.toggle("opacity-60", isActivated);
+
+      verifyScreenshotBtn.disabled = isActivated;
+      verifyScreenshotBtn.classList.toggle("cursor-not-allowed", isActivated);
+    }
+
+    // =========================================================================
+    // PRODUCT SEARCH & MULTI-SELECT DROPDOWN
+    // =========================================================================
+    function renderDropdown(filter = "") {
+      if (isActivated) return;
+      const term = filter.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(term));
+
+      if (filtered.length === 0) {
+        dropdown.innerHTML = `<div class="p-4 text-sm text-slate-500 text-center">No matching products found.</div>`;
+        return;
+      }
+
+      dropdown.innerHTML = filtered.map(p => `
+        <button
+          type="button"
+          data-id="${p.id}"
+          class="w-full flex items-center gap-3 p-3 hover:bg-emerald-50 text-left transition"
+        >
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            onerror="this.src='https://placehold.co/120x120/f1f5f9/475569?text=Tech'"
+            class="w-12 h-12 rounded-lg object-contain bg-slate-100 p-1 shrink-0 border border-slate-200"
+          />
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-slate-900 truncate">${p.name}</p>
+            <p class="text-xs font-bold text-slate-600">${formatMoney(p.price)}</p>
+          </div>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg shrink-0">+ Add</span>
+        </button>
+      `).join("");
+
+      dropdown.querySelectorAll("button[data-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (isActivated) return;
+          addToCart(Number(btn.dataset.id));
+          dropdown.classList.add("hidden");
+          searchInput.value = "";
+        });
+      });
+    }
+
+    searchInput.addEventListener("focus", () => {
+      if (isActivated) return;
+      renderDropdown(searchInput.value);
+      dropdown.classList.remove("hidden");
+    });
+
+    searchInput.addEventListener("input", () => {
+      if (isActivated) return;
+      renderDropdown(searchInput.value);
+      dropdown.classList.remove("hidden");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!selectorWrapper.contains(e.target)) {
+        dropdown.classList.add("hidden");
+      }
+    });
+
+    // =========================================================================
+    // MULTI-PRODUCT CART MANAGEMENT
+    // =========================================================================
+    function addToCart(productId) {
+      if (isActivated) return;
+      generateError.classList.add("hidden");
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQty(productId, delta) {
+      if (isActivated) return;
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      if (isActivated) return;
+      cart = cart.filter(i => i.id !== productId);
+      renderCart();
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartSection.classList.add("hidden");
+        return;
+      }
+
+      cartSection.classList.remove("hidden");
+      let totalCount = 0;
+      let subtotal = 0;
+
+      cartItemsEl.innerHTML = cart.map(item => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        const lineTotal = product.price * item.qty;
+        totalCount += item.qty;
+        subtotal += lineTotal;
+
+        const disabledBtnClass = isActivated ? "opacity-40 cursor-not-allowed pointer-events-none" : "";
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              onerror="this.src='https://placehold.co/120x120/f1f5f9/475569?text=Tech'"
+              class="w-16 h-16 rounded-lg object-contain bg-slate-50 p-1 border border-slate-200 shrink-0"
+            />
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-slate-900">${product.name}</p>
+              <p class="text-xs text-slate-500">Retail: ${formatMoney(product.price)} each</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4">
+              <div class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-50">
+                <button
+                  type="button"
+                  ${isActivated ? "disabled" : ""}
+                  onclick="updateQty(${product.id}, -1)"
+                  class="px-2.5 py-1 text-sm font-bold text-slate-700 hover:bg-slate-200 rounded-l-lg ${disabledBtnClass}"
+                >−</button>
+                <span class="px-3 py-1 text-sm font-bold text-slate-900">${item.qty}</span>
+                <button
+                  type="button"
+                  ${isActivated ? "disabled" : ""}
+                  onclick="updateQty(${product.id}, 1)"
+                  class="px-2.5 py-1 text-sm font-bold text-slate-700 hover:bg-slate-200 rounded-r-lg ${disabledBtnClass}"
+                >+</button>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900 w-20 text-right">${formatMoney(lineTotal)}</p>
+              ${isActivated
+                ? `<span class="text-xs font-semibold text-slate-400">Locked</span>`
+                : `<button type="button" onclick="removeFromCart(${product.id})" class="text-xs font-semibold text-red-600 hover:text-red-800">Remove</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      cartCountEl.textContent = totalCount;
+      retailSubtotalEl.textContent = formatMoney(subtotal);
+
+      if (codeApplied) {
+        retailSubtotalEl.classList.add("line-through", "text-slate-400", "text-lg");
+        retailSubtotalEl.classList.remove("text-slate-900", "text-2xl", "sm:text-3xl");
+        discountedSummaryEl.classList.remove("hidden");
+        discountedTotalEl.textContent = formatMoney(subtotal * 0.25);
+      } else {
+        retailSubtotalEl.classList.remove("line-through", "text-slate-400", "text-lg");
+        retailSubtotalEl.classList.add("text-slate-900", "text-2xl", "sm:text-3xl");
+        discountedSummaryEl.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // FULL RESET ("Clear All / Start Over")
+    // =========================================================================
+    clearAllBtn.addEventListener("click", () => {
+      cart = [];
+      codeApplied = false;
+      isActivated = false;
+      timerStarted = false;
+      isGeneratingCode = false;
+      lastGeneratedCode = null;
+      remainingSeconds = 600;
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+
+      searchInput.value = "";
+      codeInput.value = "";
+      generatedCodeBox.classList.add("hidden");
+      generateCodeBtn.disabled = false;
+      generateCodeBtn.textContent = "Generate Discount Code";
+      generateError.classList.add("hidden");
+      codeError.classList.add("hidden");
+      codeSuccess.classList.add("hidden");
+      countdownBanner.classList.add("hidden");
+      countdownTimer.textContent = "10:00";
+      activationCard.classList.add("hidden");
+      screenshotInput.value = "";
+      screenshotPreviewWrapper.classList.add("hidden");
+      screenshotPreview.src = "";
+      verifiedBanner.classList.add("hidden");
+      verifyScreenshotBtn.disabled = false;
+      verifyScreenshotBtn.textContent = "Verify Screenshot";
+
+      statusBadgeEl.className = "inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-300";
+      statusBadgeEl.textContent = "Not Activated";
+
+      applyLockState();
+      renderCart();
+    });
+
+    // =========================================================================
+    // PRODUCT-GATED SHUFFLED CODE GENERATOR (3-SECOND DELAY, NO REPEAT)
+    // =========================================================================
+    generateCodeBtn.addEventListener("click", () => {
+      if (isActivated || isGeneratingCode) return;
+      generateError.classList.add("hidden");
+
+      if (cart.length === 0) {
+        generateError.textContent = "Please select at least one product before generating a promotional code.";
+        generateError.classList.remove("hidden");
+        return;
+      }
+
+      isGeneratingCode = true;
+      generateCodeBtn.disabled = true;
+      generateCodeBtn.textContent = "Please wait…";
+
+      setTimeout(() => {
+        const available = PROMO_CODES.filter(c => c !== lastGeneratedCode);
+        const picked = available[Math.floor(Math.random() * available.length)];
+        lastGeneratedCode = picked;
+        generatedCodeText.textContent = picked;
+        generatedCodeBox.classList.remove("hidden");
+        copyCodeBtn.textContent = "Copy";
+
+        isGeneratingCode = false;
+        applyLockState();
+        generateCodeBtn.textContent = "Generate Discount Code";
+      }, 3000);
+    });
+
+    // Copy button using execCommand for iframe compatibility
+    copyCodeBtn.addEventListener("click", () => {
+      if (isActivated) return;
+      const text = generatedCodeText.textContent.trim();
+      if (!text) return;
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        copyCodeBtn.textContent = "Copied!";
+        setTimeout(() => { copyCodeBtn.textContent = "Copy"; }, 1800);
+      } catch {
+        codeInput.value = text;
+        copyCodeBtn.textContent = "Filled!";
+      }
+      document.body.removeChild(temp);
+    });
+
+    // =========================================================================
+    // APPLY CODE & PERSISTENT 10:00 COUNTDOWN
+    // =========================================================================
+    function ensureCountdownRunning() {
+      countdownBanner.classList.remove("hidden");
+      if (timerStarted) return;
+      timerStarted = true;
+
+      const updateDisplay = () => {
+        const mins = Math.floor(remainingSeconds / 60);
+        const secs = remainingSeconds % 60;
+        countdownTimer.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      };
+
+      updateDisplay();
+      timerInterval = setInterval(() => {
+        if (isActivated) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          return;
+        }
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          countdownTimer.textContent = "EXPIRED";
+          return;
+        }
+        remainingSeconds -= 1;
+        updateDisplay();
+      }, 1000);
+    }
+
+    applyCodeBtn.addEventListener("click", () => {
+      if (isActivated) return;
+      codeError.classList.add("hidden");
+      codeSuccess.classList.add("hidden");
+
+      if (cart.length === 0) {
+        codeError.textContent = "Please select at least one product before applying a code.";
+        codeError.classList.remove("hidden");
+        return;
+      }
+
+      const entered = codeInput.value.trim().toUpperCase();
+      if (!PROMO_CODES.includes(entered)) {
+        codeError.textContent = "Invalid promotional code. Generate a valid code above and try again.";
+        codeError.classList.remove("hidden");
+        return;
+      }
+
+      codeApplied = true;
+      codeSuccess.textContent = `Promotional code "${entered}" applied. Your 75% discount is reflected above.`;
+      codeSuccess.classList.remove("hidden");
+
+      renderCart();
+      ensureCountdownRunning();
+      activationCard.classList.remove("hidden");
+      activationCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // =========================================================================
+    // SCREENSHOT VERIFICATION UPLOAD
+    // =========================================================================
+    screenshotInput.addEventListener("change", (e) => {
+      if (isActivated) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        screenshotPreview.src = ev.target.result;
+        screenshotPreviewWrapper.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    verifyScreenshotBtn.addEventListener("click", () => {
+      if (isActivated) return;
+      verifyScreenshotBtn.disabled = true;
+      verifyScreenshotBtn.textContent = "Verifying submission...";
+
+      setTimeout(() => {
+        isActivated = true;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+
+        verifyScreenshotBtn.textContent = "Verified ✓";
+        verifiedBanner.classList.remove("hidden");
+
+        statusBadgeEl.className = "inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-400";
+        statusBadgeEl.textContent = "✓ Activated";
+
+        applyLockState();
+        renderCart();
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
